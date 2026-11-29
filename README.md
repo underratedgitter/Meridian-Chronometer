@@ -7,7 +7,7 @@
 <br/><br/>
 
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Unit Tests](https://img.shields.io/badge/Unit%20Tests-85%20node%3Atest%20cases-00e5ff?style=for-the-badge&logo=node.js&logoColor=white)](test/)
+[![CI](https://img.shields.io/github/actions/workflow/status/underratedgitter/Meridian-Chronometer/deploy.yml?branch=main&style=for-the-badge&label=CI&logo=githubactions&logoColor=white)](https://github.com/underratedgitter/Meridian-Chronometer/actions/workflows/deploy.yml)
 [![Throughput](https://img.shields.io/badge/Throughput-9%2C528%20RPS%20(Sep%202026)-f59e0b?style=for-the-badge&logo=speedtest&logoColor=white)](#-production-benchmarks--concurrency-stress-test)
 [![Runtime Dependencies](https://img.shields.io/badge/Dependencies-0%20Zero-10b981?style=for-the-badge)](package.json)
 [![Canvas Engine](https://img.shields.io/badge/Canvas%202D-60%20FPS%20Retina-ec4899?style=for-the-badge&logo=html5&logoColor=white)](#)
