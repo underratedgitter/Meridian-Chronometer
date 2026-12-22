@@ -159,6 +159,8 @@ $$\text{JD} = \frac{t_{\text{ms}}}{86400000} + 2440587.5$$
 
 $$T = \frac{\text{JD} - 2451545.0}{36525}$$
 
+Sidereal time uses this UTC-based $\text{JD}$. The solar, lunar and planetary series take Terrestrial Time instead, so for them $\Delta T / 86400$ is added to $\text{JD}$ first. `getDeltaT` returns the exact TT − UTC offset from the leap-second table from 1972 onwards (69.184 s since 2017, held for future dates) and the Espenak & Meeus polynomials for ΔT before that.
+
 ### 2. Greenwich Mean Sidereal Time (GMST)
 Earth's rotation angle relative to the vernal equinox at the Greenwich meridian is calculated via the IAU-82 polynomial:
 
@@ -316,7 +318,7 @@ Visit [`http://localhost:8085`](http://localhost:8085) in your browser. Set `POR
 
 ### 2. Run Test Suites
 ```bash
-# Run unit & astronomical math test suite (85 node:test cases, no install needed)
+# Run unit & astronomical math test suite (node:test, no install needed)
 npm test
 
 # Run Playwright end-to-end browser tests (needs the dev dependency and Chromium)
@@ -394,6 +396,7 @@ Meridian-Chronometer/
 ├── test/
 │   ├── astronomy.test.js           # Astronomical algorithms unit tests
 │   ├── celestial-sphere.test.js    # Alt/az, orthographic projection & planet tests
+│   ├── delta-t.test.js             # UTC to Terrestrial Time (ΔT) tests
 │   ├── geometry.test.js            # Observatory, epoch & map polygon tests
 │   ├── load-test.js                # 1,000 concurrent user load test script
 │   ├── normalization.test.js       # normalizeDegrees & normalizeHours tests

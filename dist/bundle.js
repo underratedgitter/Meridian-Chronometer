@@ -142,6 +142,63 @@
   }
   
   /**
+   * TT - UTC in seconds from each UTC date on which it changed: 32.184 s plus the
+   * TAI - UTC leap-second count published by the IERS.
+   */
+  const LEAP_SECOND_OFFSETS = [
+    [1972, 0, 42.184], [1972, 6, 43.184], [1973, 0, 44.184], [1974, 0, 45.184],
+    [1975, 0, 46.184], [1976, 0, 47.184], [1977, 0, 48.184], [1978, 0, 49.184],
+    [1979, 0, 50.184], [1980, 0, 51.184], [1981, 6, 52.184], [1982, 6, 53.184],
+    [1983, 6, 54.184], [1985, 6, 55.184], [1988, 0, 56.184], [1990, 0, 57.184],
+    [1991, 0, 58.184], [1992, 6, 59.184], [1993, 6, 60.184], [1994, 6, 61.184],
+    [1996, 0, 62.184], [1997, 6, 63.184], [1999, 0, 64.184], [2006, 0, 65.184],
+    [2009, 0, 66.184], [2012, 6, 67.184], [2015, 6, 68.184], [2017, 0, 69.184]
+  ].map(([year, month, seconds]) => ({ startJd: getJulianDate(Date.UTC(year, month, 1)), seconds }));
+  
+  /**
+   * Espenak & Meeus polynomials for ΔT = TT - UT before 1972 (NASA/GSFC,
+   * https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html). Each applies before
+   * `endYear`, with u = (year - origin) / scale and ascending coefficients.
+   */
+  const DELTA_T_POLYNOMIALS = [
+    { endYear: -500, origin: 1820, scale: 100, coefficients: [-20, 0, 32] },
+    { endYear: 500, origin: 0, scale: 100, coefficients: [10583.6, -1014.41, 33.78311, -5.952053, -0.1798452, 0.022174192, 0.0090316521] },
+    { endYear: 1600, origin: 1000, scale: 100, coefficients: [1574.2, -556.01, 71.23472, 0.319781, -0.8503463, -0.005050998, 0.0083572073] },
+    { endYear: 1700, origin: 1600, scale: 1, coefficients: [120, -0.9808, -0.01532, 1 / 7129] },
+    { endYear: 1800, origin: 1700, scale: 1, coefficients: [8.83, 0.1603, -0.0059285, 0.00013336, -1 / 1174000] },
+    { endYear: 1860, origin: 1800, scale: 1, coefficients: [13.72, -0.332447, 0.0068612, 0.0041116, -0.00037436, 0.0000121272, -0.0000001699, 0.000000000875] },
+    { endYear: 1900, origin: 1860, scale: 1, coefficients: [7.62, 0.5737, -0.251754, 0.01680668, -0.0004473624, 1 / 233174] },
+    { endYear: 1920, origin: 1900, scale: 1, coefficients: [-2.79, 1.494119, -0.0598939, 0.0061966, -0.000197] },
+    { endYear: 1941, origin: 1920, scale: 1, coefficients: [21.20, 0.84493, -0.076100, 0.0020936] },
+    { endYear: 1961, origin: 1950, scale: 1, coefficients: [29.07, 0.407, -1 / 233, 1 / 2547] },
+    { endYear: Infinity, origin: 1975, scale: 1, coefficients: [45.45, 1.067, -1 / 260, -1 / 718] }
+  ];
+  
+  /**
+   * Returns ΔT, the seconds to add to a civil (UTC) instant to get Terrestrial Time.
+   * Dates after the last announced leap second keep its offset, because future
+   * leap seconds cannot be predicted.
+   */
+  function getDeltaT(date) {
+    const jd = getJulianDate(date);
+    const offset = LEAP_SECOND_OFFSETS.findLast(({ startJd }) => jd >= startJd);
+    if (offset) return offset.seconds;
+  
+    const year = 2000 + (jd - 2451544.5) / 365.2425;
+    const { origin, scale, coefficients } = DELTA_T_POLYNOMIALS.find(({ endYear }) => year < endYear);
+    const u = (year - origin) / scale;
+    return coefficients.reduceRight((sum, coefficient) => sum * u + coefficient, 0);
+  }
+  
+  /**
+   * Julian Centuries of Terrestrial Time since J2000.0, the time argument of the
+   * solar, lunar and planetary series.
+   */
+  function getTerrestrialCenturies(date) {
+    return getJulianCenturies(getJulianDate(date) + getDeltaT(date) / 86400.0);
+  }
+  
+  /**
    * Computes Greenwich Mean Sidereal Time (GMST) in decimal hours [0, 24).
    * Standard IAU 1982 / Jean Meeus formula.
    */
@@ -169,8 +226,7 @@
    * Equation of Time, and Subsolar Point coordinates.
    */
   function getSolarPosition(date) {
-    const jd = getJulianDate(date);
-    const t = getJulianCenturies(jd);
+    const t = getTerrestrialCenturies(date);
   
     // Geometric mean longitude of the Sun (degrees)
     const l0 = normalizeDegrees(280.46646 + 36000.76983 * t + 0.0003032 * t * t);
@@ -378,8 +434,7 @@
    * Jean Meeus astronomical algorithms (ch. 48 & 49).
    */
   function getLunarComplication(date) {
-    const jd = getJulianDate(date);
-    const t = getJulianCenturies(jd);
+    const t = getTerrestrialCenturies(date);
   
     // Mean elongation of the Moon (degrees)
     const d = normalizeDegrees(
@@ -681,8 +736,7 @@
    * Computes instantaneous geocentric Right Ascension and Declination.
    */
   function getPlanetaryPositions(date) {
-    const jd = getJulianDate(date);
-    const T = getJulianCenturies(jd);
+    const T = getTerrestrialCenturies(date);
   
     // Mean obliquity of ecliptic
     const eps = (23.439291 - 0.0130042 * T) * DEG2RAD;

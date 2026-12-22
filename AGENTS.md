@@ -15,6 +15,7 @@ Engineering rules and architecture guidelines for agents working on `meridian-ch
 ## Architecture & Seams
 - `src/engine/astronomy.js`: Pure mathematical core. Deterministic, side-effect free, fully covered by unit tests.
   - `getJulianDate(date)` & `getJulianCenturies(jd)`
+  - `getDeltaT(date)` (seconds from UTC to Terrestrial Time, the time argument of the solar, lunar and planetary series)
   - `getGMST(date)` & `getLMST(date, lon)`
   - `getSolarPosition(date)` (declination, RA, EoT, subsolar point)
   - `getLocalSolarTime(date, lon)` (apparent and mean solar time)
