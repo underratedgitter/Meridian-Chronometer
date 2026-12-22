@@ -37,7 +37,7 @@
     <rect x="0" y="0" width="1104" height="30" rx="4" fill="rgba(8, 14, 28, 0.75)" stroke="rgba(200, 170, 110, 0.25)" stroke-width="1"/>
     <circle cx="16" cy="15" r="3.5" fill="#c8aa6e"/>
     <text x="30" y="19" font-family="'Space Mono', monospace" font-size="11" font-weight="700" fill="#c8aa6e" letter-spacing="2">SWISS HOROLOGY &amp; AEROSPACE OBSERVATORY SPECIFICATION</text>
-    <text x="800" y="19" font-family="'Space Mono', monospace" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1.2">PRECISION: <tspan fill="#10b981">IAU/JPL EPHEMERIS</tspan> | CLOCK: <tspan fill="#00e5ff">60 FPS RETINA</tspan></text>
+    <text x="800" y="19" font-family="'Space Mono', monospace" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1.2">EPHEMERIS: <tspan fill="#10b981">MEEUS / JPL APPROX</tspan> | CLOCK: <tspan fill="#00e5ff">60 FPS RETINA</tspan></text>
   </g>
 
   <g transform="translate(980, 240)">
