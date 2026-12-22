@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   getDeltaT,
   getLunarComplication,
+  getPlanetaryPositions,
   getSolarPosition
 } from '../src/engine/astronomy.js';
 
@@ -65,4 +66,17 @@ describe('Accuracy against JPL Horizons, 50 dates from 1900 to 2100', () => {
       return unsigned - row.phaseAngleDeg;
     }, 2, 'deg');
   });
+
+  for (const { body, budget, measured } of [
+    { body: 'venus', budget: 90, measured: 74.3 },
+    { body: 'mars', budget: 100, measured: 85.9 },
+    { body: 'jupiter', budget: 600, measured: 504.2 }
+  ]) {
+    it(`${body} position is within ${budget} arcseconds [${measured}]`, () => {
+      assertWithinBudget(referenceRows(body), (row) => {
+        const planet = getPlanetaryPositions(row.date)[body];
+        return separationArcsec(planet.raHours * 15, planet.decDeg, row.raDeg, row.decDeg);
+      }, budget, 'arcsec');
+    });
+  }
 });
