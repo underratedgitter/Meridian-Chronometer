@@ -215,6 +215,19 @@ $$i = 180^\circ - D - 6.289^\circ \sin M' + 2.100^\circ \sin M - 1.274^\circ \si
 
 Lunar age and the countdowns to the next Full and New Moon are derived from $D$ and the mean synodic month ($29.530588853\text{d}$).
 
+### 7. Measured Accuracy
+[`test/horizons-accuracy.test.js`](test/horizons-accuracy.test.js) compares the engine with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) at 50 dates from 1900 to 2100 and fails if any date exceeds the budget. The reference values and the query that produced them are in [`test/fixtures/horizons.json`](test/fixtures/horizons.json).
+
+| Quantity | Largest error | Budget |
+| :--- | :--- | :--- |
+| ΔT, 1972 onwards | 0.002 s | 0.01 s |
+| ΔT, 1900 to 1971 | 1.01 s | 1.5 s |
+| Sun, apparent position | 30.3″ | 36″ |
+| Moon, illuminated fraction | 0.0029 | 0.0035 |
+| Moon, phase angle | 1.57° | 2° |
+
+The planet positions and the mean-month lunar age and countdowns are not covered.
+
 ---
 
 ## 🏗 System Architecture
@@ -397,7 +410,9 @@ Meridian-Chronometer/
 │   ├── astronomy.test.js           # Astronomical algorithms unit tests
 │   ├── celestial-sphere.test.js    # Alt/az, orthographic projection & planet tests
 │   ├── delta-t.test.js             # UTC to Terrestrial Time (ΔT) tests
+│   ├── fixtures/horizons.json      # JPL Horizons reference positions, 1900 to 2100
 │   ├── geometry.test.js            # Observatory, epoch & map polygon tests
+│   ├── horizons-accuracy.test.js   # Error budgets against JPL Horizons
 │   ├── load-test.js                # 1,000 concurrent user load test script
 │   ├── normalization.test.js       # normalizeDegrees & normalizeHours tests
 │   ├── security-and-fuzz.test.js   # Math fuzzing, controller/audio stress & low-power mode
