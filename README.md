@@ -336,7 +336,7 @@ npm run build
 node scripts/generate-screenshots.js
 ```
 
-Run `npm run build` after editing anything in `src/`: the page loads `dist/bundle.js`, not the individual modules. The GitHub Actions workflow ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) runs `npm ci` and `npm test` on Node.js 24 for every push and pull request to `main`; pushes to `main` then rebuild the bundle and deploy `index.html`, `dist/`, `src/`, and `assets/` to GitHub Pages.
+Run `npm run build` after editing anything in `src/`: the page loads `dist/bundle.js`, not the individual modules. The GitHub Actions workflow ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) runs `npm ci` and `npm test` on Node.js 24 for every push and pull request to `main`, and fails if the committed bundle or its SRI hash is out of date; pushes to `main` then rebuild the bundle and deploy `index.html`, `dist/`, `src/`, and `assets/` to GitHub Pages.
 
 ### Keyboard Shortcuts
 
