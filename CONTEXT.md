@@ -11,8 +11,12 @@ A continuous count of days and fractional days elapsed since noon UTC on January
 _Avoid_: Epoch timestamp, Unix timestamp (when referring to astronomical calculations)
 
 **Julian Century**:
-A unit of 36,525 Julian days (876,600 hours) measured from standard epoch J2000.0 (2000-01-01 12:00:00 TT/UTC).
+A unit of 36,525 Julian days (876,600 hours) measured from standard epoch J2000.0 (2000-01-01 12:00:00 TT).
 _Avoid_: Solar century, calendar century
+
+**Delta T (ΔT)**:
+The seconds added to a civil (UTC) instant to obtain Terrestrial Time (TT), the uniform timescale the solar, lunar and planetary series expect.
+_Avoid_: Time zone offset, leap seconds (which are only one part of it)
 
 **Greenwich Mean Sidereal Time (GMST)**:
 The hour angle of the mean vernal equinox relative to the Greenwich Prime Meridian, measuring Earth's rotation relative to distant fixed stars.
