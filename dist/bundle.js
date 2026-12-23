@@ -732,14 +732,37 @@
   }
   
   /**
+   * Precesses J2000.0 mean equatorial coordinates (degrees) to the mean equator
+   * and equinox of date (IAU 1976, Meeus eq. 21.3 and 21.4).
+   */
+  function precessFromJ2000(raDeg, decDeg, t) {
+    const zeta = ((2306.2181 * t + 0.30188 * t * t + 0.017998 * t * t * t) / 3600.0) * DEG2RAD;
+    const z = ((2306.2181 * t + 1.09468 * t * t + 0.018203 * t * t * t) / 3600.0) * DEG2RAD;
+    const theta = ((2004.3109 * t - 0.42665 * t * t - 0.041833 * t * t * t) / 3600.0) * DEG2RAD;
+    const ra = raDeg * DEG2RAD + zeta;
+    const dec = decDeg * DEG2RAD;
+  
+    const a = Math.cos(dec) * Math.sin(ra);
+    const b = Math.cos(theta) * Math.cos(dec) * Math.cos(ra) - Math.sin(theta) * Math.sin(dec);
+    const c = Math.sin(theta) * Math.cos(dec) * Math.cos(ra) + Math.cos(theta) * Math.sin(dec);
+  
+    return {
+      raDeg: normalizeDegrees((Math.atan2(a, b) + z) * RAD2DEG),
+      decDeg: Math.asin(Math.max(-1, Math.min(1, c))) * RAD2DEG
+    };
+  }
+  
+  /**
    * Keplerian planetary ephemeris (Venus, Mars, Jupiter).
-   * Computes instantaneous geocentric Right Ascension and Declination.
+   * Computes geometric geocentric Right Ascension and Declination, mean equator
+   * and equinox of date. Elements: JPL "Approximate Positions of the Planets",
+   * table 1 (J2000.0 ecliptic, fitted to 1800-2050).
    */
   function getPlanetaryPositions(date) {
     const T = getTerrestrialCenturies(date);
   
-    // Mean obliquity of ecliptic
-    const eps = (23.439291 - 0.0130042 * T) * DEG2RAD;
+    // The elements refer to the J2000.0 ecliptic, so rotate by the J2000.0 obliquity
+    const eps = 23.43928 * DEG2RAD;
   
     // Heliocentric coordinates helper
     function getHeliocentric(a, e0, edot, I0, Idot, L0, Ldot, varpi0, varpidot, Omega0, Omegadot) {
@@ -752,9 +775,14 @@
       // Mean anomaly
       const M = normalizeDegrees(L - varpi) * DEG2RAD;
   
-      // Equation of center (2-term approximation)
-      const nu = M + (2 * e - 0.25 * e ** 3) * Math.sin(M) + 1.25 * e ** 2 * Math.sin(2 * M);
-      const r = (a * (1 - e * e)) / (1 + e * Math.cos(nu));
+      // Solve Kepler's equation for the eccentric anomaly by Newton's method;
+      // with these eccentricities (e < 0.1) five steps reach double precision.
+      let E = M + e * Math.sin(M);
+      for (let step = 0; step < 5; step++) {
+        E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+      }
+      const nu = Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e);
+      const r = a * (1 - e * Math.cos(E));
   
       const u = nu + (varpi * DEG2RAD - Omega);
       const xNode = r * Math.cos(u);
@@ -771,8 +799,8 @@
     // Earth
     const earth = getHeliocentric(
       1.00000261, 0.01671123, -0.00004392,
-      0.00005, -0.013, 100.464571, 36000.769828,
-      102.937681, 0.317952, 0.0, 0.0
+      -0.00001531, -0.01294668, 100.46457166, 35999.37244981,
+      102.93768193, 0.32327364, 0.0, 0.0
     );
   
     // Venus
@@ -811,14 +839,15 @@
       raDeg = normalizeDegrees(raDeg);
       const dist = Math.sqrt(Xeq * Xeq + Yeq * Yeq + Zeq * Zeq);
       const decDeg = Math.asin(Math.max(-1, Math.min(1, Zeq / dist))) * RAD2DEG;
+      const ofDate = precessFromJ2000(raDeg, decDeg, T);
   
       return {
         name,
         symbol,
         color,
         magnitude: mag,
-        raHours: raDeg / 15.0,
-        decDeg,
+        raHours: ofDate.raDeg / 15.0,
+        decDeg: ofDate.decDeg,
         distAU: dist
       };
     }

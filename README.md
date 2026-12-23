@@ -225,8 +225,13 @@ Lunar age and the countdowns to the next Full and New Moon are derived from $D$ 
 | Sun, apparent position | 30.3″ | 36″ |
 | Moon, illuminated fraction | 0.0029 | 0.0035 |
 | Moon, phase angle | 1.57° | 2° |
+| Venus, apparent position | 74.3″ | 90″ |
+| Mars, apparent position | 85.9″ | 100″ |
+| Jupiter, apparent position | 504.2″ | 600″ |
 
-The planet positions and the mean-month lunar age and countdowns are not covered.
+The planets use JPL's [approximate Keplerian elements](https://ssd.jpl.nasa.gov/planets/approx_pos.html), fitted to 1800–2050 and precessed to the equinox of date; light time, aberration and nutation are ignored. These errors are too small to see on the sky dome, so the engine keeps its own series instead of adding an ephemeris library.
+
+The mean-month lunar age and countdowns are not covered.
 
 ---
 
