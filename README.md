@@ -6,14 +6,13 @@
 
 <br/><br/>
 
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![CI](https://img.shields.io/github/actions/workflow/status/underratedgitter/Meridian-Chronometer/deploy.yml?branch=main&style=for-the-badge&label=CI&logo=githubactions&logoColor=white)](https://github.com/underratedgitter/Meridian-Chronometer/actions/workflows/deploy.yml)
-[![Throughput](https://img.shields.io/badge/Throughput-9%2C528%20RPS%20(Sep%202026)-f59e0b?style=for-the-badge&logo=speedtest&logoColor=white)](#-production-benchmarks--concurrency-stress-test)
 [![Runtime Dependencies](https://img.shields.io/badge/Dependencies-0%20Zero-10b981?style=for-the-badge)](package.json)
 [![Canvas Engine](https://img.shields.io/badge/Canvas%202D-60%20FPS%20Retina-ec4899?style=for-the-badge&logo=html5&logoColor=white)](#)
 [![Web Audio](https://img.shields.io/badge/Audio-Swiss%20Escapement-a855f7?style=for-the-badge&logo=audacity&logoColor=white)](#)
-[![Ephemeris Precision](https://img.shields.io/badge/Ephemeris-IAU%20%2F%20JPL-c8aa6e?style=for-the-badge&logo=nasa&logoColor=white)](#-rigorous-astronomical-mathematics)
-[![License](https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge)](package.json)
+[![Ephemeris Method](https://img.shields.io/badge/Ephemeris-Meeus%20%2F%20JPL%20approximate-c8aa6e?style=for-the-badge&logo=nasa&logoColor=white)](#-rigorous-astronomical-mathematics)
+[![License](https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge)](LICENSE)
 
 <br/>
 
@@ -319,7 +318,7 @@ An automated high-concurrency stress test ([`test/load-test.js`](test/load-test.
 ## ⚡ Quickstart
 
 ### Prerequisites
-- **Node.js**: Version 20 or higher (`@playwright/test` 1.65.0 requires Node.js ≥ 20; CI runs Node.js 24). `package.json` declares no `engines` field.
+- **Node.js**: Version 22 or higher (Node.js 20 reached end of life on 2026-04-30; CI runs Node.js 24). `package.json` declares no `engines` field.
 - **Browser**: Any modern browser with Canvas 2D and Web Audio API support (Chrome, Safari, Firefox, Edge)
 
 ### 1. Clone & Run (Zero Dependencies)
@@ -435,6 +434,6 @@ Meridian-Chronometer/
 
 ## 📄 License & Citation
 
-Declared under the **MIT License** in [`package.json`](package.json). The repository does not yet include a `LICENSE` file.
+Released under the [MIT License](LICENSE).
 
-Developed with 🌌 & ⌚ by Deepmind AI & Suraj Patel.
+Developed with 🌌 & ⌚ by Suraj Patel.
